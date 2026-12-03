@@ -102,9 +102,30 @@ async function createClaim(page: Page) {
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   const incidentDate = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
-  await step1.locator('#incidentDate').fill(incidentDate);
-  await step1.locator('#incidentLocation').fill('Bangalore');
-  await step1.locator('#claimAmount').fill('5000');
+ const dateInput = step1.locator('#incidentDate');
+const locationInput = step1.locator('#incidentLocation');
+const amountInput = step1.locator('#claimAmount');
+
+await expect(dateInput).toBeEditable();
+await expect(locationInput).toBeEditable();
+await expect(amountInput).toBeEditable();
+
+await dateInput.fill(incidentDate);
+await dateInput.blur();
+
+await locationInput.fill('Bangalore');
+await locationInput.blur();
+
+await amountInput.fill('5000');
+await amountInput.blur();
+
+await expect(dateInput).toHaveValue(incidentDate);
+await expect(locationInput).toHaveValue('Bangalore');
+await expect(amountInput).toHaveValue('5000');
+
+console.log('Incident date:', await dateInput.inputValue());
+console.log('Incident location:', await locationInput.inputValue());
+console.log('Claim amount:', await amountInput.inputValue());
   const next = step1.getByRole('button', { name: 'Next', exact: true });
   await expect(next, 'Claim wizard step 1 must be valid').toBeEnabled({ timeout: 30000 });
   await next.click();
