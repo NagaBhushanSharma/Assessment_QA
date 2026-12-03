@@ -58,3 +58,5 @@ previous-test-results.zip
 .env.*
 !.env.example.DS_Store
 /playwright-automation/tests/example.spec.ts
+
+.DS_Store
