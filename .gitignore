@@ -1,0 +1,60 @@
+# Test outputs
+test-results/
+**/test-results/
+
+# Analyser outputs
+outputs/
+**/outputs/
+
+# Codebase directories (cloned repos)
+codebase/
+**/codebase/
+
+# Python
+**/__pycache__/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.coverage
+.cache/
+venv/
+.venv/
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+
+# Node.js dependencies and build files
+node_modules/
+.next/
+target/
+coverage/
+
+# Playwright generated files
+playwright-report/
+test-results/
+playwright/.cache/
+playwright/.auth/
+
+# Debug and backup files
+*.bak
+*.log
+automation-debug.zip
+latest-debug.zip
+previous-test-results.zip
+/0.0.0.0*3002
+
+# Environment secrets
+.env
+.env.*
+!.env.example.DS_Store
+/playwright-automation/tests/example.spec.ts
